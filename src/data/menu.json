@@ -1,0 +1,292 @@
+{
+  "settings": {
+    "name": "Mie Ayam Wonogiri",
+    "tagline": "Mie kenyal racikan bumbu kecap gurih khas Wonogiri, dibuat segar setiap pagi.",
+    "whatsapp": "6281234567890",
+    "address": "Jl. Jend. Sudirman No. 45, Wonogiri (Placeholder — ganti alamat asli)",
+    "openingHours": {
+      "timezone": "Asia/Jakarta",
+      "disableOrderingWhenClosed": true,
+      "days": {
+        "mon": { "open": "09:00", "close": "21:00", "closed": false },
+        "tue": { "open": "09:00", "close": "21:00", "closed": false },
+        "wed": { "open": "09:00", "close": "21:00", "closed": false },
+        "thu": { "open": "09:00", "close": "21:00", "closed": false },
+        "fri": { "open": "09:00", "close": "21:00", "closed": false },
+        "sat": { "open": "09:00", "close": "22:00", "closed": false },
+        "sun": { "open": "09:00", "close": "22:00", "closed": false }
+      }
+    },
+    "location": {
+      "lat": -7.8147,
+      "lng": 110.9255,
+      "mapsUrl": "https://maps.google.com/?q=-7.8147,110.9255"
+    },
+    "fulfillment": {
+      "delivery": true,
+      "pickup": true,
+      "dineIn": true
+    },
+    "delivery": {
+      "maxRadiusKm": 10,
+      "correction": 1.3,
+      "tiers": [
+        { "upToKm": 2, "price": 5000 },
+        { "upToKm": 5, "price": 10000 },
+        { "upToKm": 10, "price": 15000 }
+      ]
+    },
+    "payment": {
+      "qrisImage": "/images/qris-placeholder.svg",
+      "banks": [
+        {
+          "bank": "BRI",
+          "accountNumber": "0000-01-000000-50-0",
+          "accountName": "Warung Mie Ayam Wonogiri (Placeholder)"
+        }
+      ],
+      "codAllowedForDelivery": true
+    }
+  },
+  "categories": [
+    { "id": "mie-ayam", "name": "Mie Ayam", "order": 1 },
+    { "id": "bakso", "name": "Bakso", "order": 2 },
+    { "id": "minuman", "name": "Minuman", "order": 3 }
+  ],
+  "items": [
+    {
+      "id": "mie-ayam-original",
+      "slug": "mie-ayam-original",
+      "name": "Mie Ayam Original",
+      "description": "Mie telur kenyal dengan tumisan ayam kecap manis gurih, sawi hijau, dan kuah kaldu hangat.",
+      "price": 13000,
+      "category": "mie-ayam",
+      "image": "mie-ayam-original",
+      "available": true,
+      "featured": true,
+      "optionGroups": [
+        {
+          "id": "porsi",
+          "name": "Porsi",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "biasa", "name": "Biasa", "priceDelta": 0 },
+            { "id": "jumbo", "name": "Jumbo", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "topping",
+          "name": "Topping Tambahan",
+          "type": "multi",
+          "required": false,
+          "options": [
+            { "id": "pangsit-goreng", "name": "Pangsit Goreng", "priceDelta": 3000 },
+            { "id": "bakso", "name": "Bakso (2 butir)", "priceDelta": 4000 },
+            { "id": "ceker", "name": "Ceker Empuk (2 pcs)", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "pedas",
+          "name": "Level Pedas",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "tidak-pedas", "name": "Tidak Pedas", "priceDelta": 0 },
+            { "id": "sedang", "name": "Sedang", "priceDelta": 0 },
+            { "id": "pedas", "name": "Pedas", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mie-ayam-bakso",
+      "slug": "mie-ayam-bakso",
+      "name": "Mie Ayam Bakso",
+      "description": "Mie ayam Wonogiri lengkap dengan dua butir bakso sapi kenyal dan kuah kaldu sapi bening.",
+      "price": 17000,
+      "category": "mie-ayam",
+      "image": "mie-ayam-bakso",
+      "available": true,
+      "featured": true,
+      "optionGroups": [
+        {
+          "id": "porsi",
+          "name": "Porsi",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "biasa", "name": "Biasa", "priceDelta": 0 },
+            { "id": "jumbo", "name": "Jumbo", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "topping",
+          "name": "Topping Tambahan",
+          "type": "multi",
+          "required": false,
+          "options": [
+            { "id": "pangsit-goreng", "name": "Pangsit Goreng", "priceDelta": 3000 },
+            { "id": "ceker", "name": "Ceker Empuk (2 pcs)", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "pedas",
+          "name": "Level Pedas",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "tidak-pedas", "name": "Tidak Pedas", "priceDelta": 0 },
+            { "id": "sedang", "name": "Sedang", "priceDelta": 0 },
+            { "id": "pedas", "name": "Pedas", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mie-ayam-pangsit",
+      "slug": "mie-ayam-pangsit",
+      "name": "Mie Ayam Pangsit",
+      "description": "Perpaduan mie ayam gurih dengan pangsit goreng renyah isi ayam cincang.",
+      "price": 16000,
+      "category": "mie-ayam",
+      "image": "mie-ayam-pangsit",
+      "available": true,
+      "featured": true,
+      "optionGroups": [
+        {
+          "id": "porsi",
+          "name": "Porsi",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "biasa", "name": "Biasa", "priceDelta": 0 },
+            { "id": "jumbo", "name": "Jumbo", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "topping",
+          "name": "Topping Tambahan",
+          "type": "multi",
+          "required": false,
+          "options": [
+            { "id": "bakso", "name": "Bakso (2 butir)", "priceDelta": 4000 },
+            { "id": "ceker", "name": "Ceker Empuk (2 pcs)", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "pedas",
+          "name": "Level Pedas",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "tidak-pedas", "name": "Tidak Pedas", "priceDelta": 0 },
+            { "id": "sedang", "name": "Sedang", "priceDelta": 0 },
+            { "id": "pedas", "name": "Pedas", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mie-ayam-ceker",
+      "slug": "mie-ayam-ceker",
+      "name": "Mie Ayam Ceker",
+      "description": "Mie ayam dengan ceker ungkep bumbu kuning yang empuk meresap hingga ke tulang.",
+      "price": 17000,
+      "category": "mie-ayam",
+      "image": "mie-ayam-ceker",
+      "available": true,
+      "featured": false,
+      "optionGroups": [
+        {
+          "id": "porsi",
+          "name": "Porsi",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "biasa", "name": "Biasa", "priceDelta": 0 },
+            { "id": "jumbo", "name": "Jumbo", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "topping",
+          "name": "Topping Tambahan",
+          "type": "multi",
+          "required": false,
+          "options": [
+            { "id": "pangsit-goreng", "name": "Pangsit Goreng", "priceDelta": 3000 },
+            { "id": "bakso", "name": "Bakso (2 butir)", "priceDelta": 4000 }
+          ]
+        },
+        {
+          "id": "pedas",
+          "name": "Level Pedas",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "tidak-pedas", "name": "Tidak Pedas", "priceDelta": 0 },
+            { "id": "sedang", "name": "Sedang", "priceDelta": 0 },
+            { "id": "pedas", "name": "Pedas", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bakso-urat",
+      "slug": "bakso-urat",
+      "name": "Bakso Urat",
+      "description": "Bakso urat sapi ukuran besar bersama bakso halus, bihun, mie kuning, dan taburan bawang goreng.",
+      "price": 18000,
+      "category": "bakso",
+      "image": "bakso-urat",
+      "available": true,
+      "featured": false,
+      "optionGroups": [
+        {
+          "id": "porsi",
+          "name": "Porsi",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "biasa", "name": "Biasa", "priceDelta": 0 },
+            { "id": "jumbo", "name": "Jumbo", "priceDelta": 5000 }
+          ]
+        },
+        {
+          "id": "pedas",
+          "name": "Level Pedas",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "tidak-pedas", "name": "Tidak Pedas", "priceDelta": 0 },
+            { "id": "sedang", "name": "Sedang", "priceDelta": 0 },
+            { "id": "pedas", "name": "Pedas", "priceDelta": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-teh-manis",
+      "slug": "es-teh-manis",
+      "name": "Es Teh Manis",
+      "description": "Teh melati seduh segar dengan gula pasir asli, pas menemani semangkuk mie ayam hangat.",
+      "price": 4000,
+      "category": "minuman",
+      "image": "es-teh-manis",
+      "available": true,
+      "featured": false,
+      "optionGroups": [
+        {
+          "id": "suhu",
+          "name": "Penyajian",
+          "type": "single",
+          "required": true,
+          "options": [
+            { "id": "es", "name": "Dingin (Es)", "priceDelta": 0 },
+            { "id": "hangat", "name": "Hangat", "priceDelta": 0 }
+          ]
+        }
+      ]
+    }
+  ]
+}
