@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import { OrderWorkspace } from '@/components/OrderWorkspace';
 import { menuData } from '@/lib/menu';
 
 interface Props {
@@ -63,6 +64,12 @@ const faviconHref = `${base}/favicon.svg`;
       <slot />
     </main>
     <Footer />
+    <OrderWorkspace
+      client:idle
+      items={menuData.items}
+      settings={menuData.settings}
+      basePath={base}
+    />
     <script
       id="maw-opening-hours"
       type="application/json"
@@ -72,6 +79,21 @@ const faviconHref = `${base}/favicon.svg`;
       import { $cart, syncCartFromStorage } from '@/lib/cart';
       import { getStoreStatus } from '@/lib/hours';
       import type { OpeningHours } from '@/lib/schema';
+
+      // Queue clicks before React island finishes idle hydration
+      document.addEventListener('click', (e) => {
+        if (window.__mawReady) return;
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+        const itemBtn = target.closest<HTMLElement>('[data-open-item]');
+        if (itemBtn?.dataset.openItem) {
+          window.__mawPendingAction = { type: 'item', itemId: itemBtn.dataset.openItem };
+          return;
+        }
+        if (target.closest('[data-open-cart]')) {
+          window.__mawPendingAction = { type: 'cart' };
+        }
+      });
 
       // Keep header cart count badge synced even before islands hydrate
       const updateBadge = () => {

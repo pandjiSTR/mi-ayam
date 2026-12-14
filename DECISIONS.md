@@ -24,6 +24,13 @@ Catatan keputusan teknis, asumsi, hasil verifikasi, dan daftar placeholder pemil
 - **Optimasi bundel awal**: `Base.astro` hanya menyisipkan JSON `openingHours` ter-serialisasi agar Zod tidak ikut terbawa ke JS klien (menurunkan jumlah modul JS awal dari 138 menjadi 40 modul).
 - **Verifikasi Playwright awal**: uji 5 lebar layar (`360`, `390`, `768`, `1024`, `1440` px) menemukan overflow `15 px` pada header di `360 px`; diperbaiki dengan ukuran brand/padding adaptif di `Header.astro` dan lebar foto `w-28` di `MenuCard.astro`. Setelah perbaikan, seluruh 6 tes e2e lulus tanpa scroll horizontal.
 
+## Fase 5 — Pemesanan Interaktif
+
+- **Satu pulau orkestrasi (`OrderWorkspace.tsx`, `client:idle`)**: dipasang sekali di `Base.astro` untuk melayani kartu menu di `/` dan `/menu` sekaligus header + bar keranjang bawah pada HP (`pb-[env(safe-area-inset-bottom)]`), termasuk antrean klik sebelum hidrasi (`window.__mawPendingAction`).
+- **Overlay adaptif SSR-safe**: `ItemOptionModal.tsx` memakai `Drawer` (`< 768 px`) / `Dialog` (`>= 768 px`) dan `CartSheet.tsx` memakai `Sheet` bawah (`< 768 px`) / kanan (`>= 768 px`) via hook `useMediaQuery`.
+- **Keamanan & pemulihan**: input user selalu di-encode lewat `encodeURIComponent` pada tautan `wa.me`, tidak ada `dangerouslySetInnerHTML`, keranjang tidak otomatis dihapus sebelum konfirmasi pengguna, dan tersedia tombol cadangan `Salin pesanan`.
+- **Verifikasi e2e Fase 5**: 9 tes Playwright (termasuk alur lengkap HP `390 px`, desktop `1440 px`, batas radius antar, validasi fokus, dan rekonsiliasi `localStorage` item hilang) seluruhnya lulus.
+
 ## TODO — Data Pemilik (Masih Placeholder)
 
 - [ ] Nomor WhatsApp toko resmi (`settings.whatsapp`, format `628...`)
