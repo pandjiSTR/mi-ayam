@@ -10,6 +10,9 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -5,8 +5,13 @@ import { $cart, reconcileCartWithCatalog, syncCartFromStorage } from '@/lib/cart
 import { calcSubtotal, formatRupiah } from '@/lib/pricing';
 import type { MenuItem, StoreSettings } from '@/lib/schema';
 import { Toaster } from '@/components/ui/sonner';
-import { CartSheet } from '@/components/CartSheet';
-import { ItemOptionModal } from '@/components/ItemOptionModal';
+
+const ItemOptionModal = React.lazy(() =>
+  import('@/components/ItemOptionModal').then((m) => ({ default: m.ItemOptionModal })),
+);
+const CartSheet = React.lazy(() =>
+  import('@/components/CartSheet').then((m) => ({ default: m.CartSheet })),
+);
 
 interface OrderWorkspaceProps {
   items: MenuItem[];
@@ -106,20 +111,26 @@ export function OrderWorkspace({ items, settings, basePath }: OrderWorkspaceProp
         </div>
       )}
 
-      <ItemOptionModal
-        item={activeItem}
-        open={itemModalOpen}
-        onOpenChange={setItemModalOpen}
-        settings={settings}
-      />
+      <React.Suspense fallback={null}>
+        {(itemModalOpen || activeItem) && (
+          <ItemOptionModal
+            item={activeItem}
+            open={itemModalOpen}
+            onOpenChange={setItemModalOpen}
+            settings={settings}
+          />
+        )}
 
-      <CartSheet
-        open={cartOpen}
-        onOpenChange={setCartOpen}
-        items={items}
-        settings={settings}
-        basePath={basePath}
-      />
+        {cartOpen && (
+          <CartSheet
+            open={cartOpen}
+            onOpenChange={setCartOpen}
+            items={items}
+            settings={settings}
+            basePath={basePath}
+          />
+        )}
+      </React.Suspense>
 
       <Toaster position="top-center" />
     </>

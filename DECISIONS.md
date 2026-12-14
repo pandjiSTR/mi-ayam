@@ -31,6 +31,16 @@ Catatan keputusan teknis, asumsi, hasil verifikasi, dan daftar placeholder pemil
 - **Keamanan & pemulihan**: input user selalu di-encode lewat `encodeURIComponent` pada tautan `wa.me`, tidak ada `dangerouslySetInnerHTML`, keranjang tidak otomatis dihapus sebelum konfirmasi pengguna, dan tersedia tombol cadangan `Salin pesanan`.
 - **Verifikasi e2e Fase 5**: 9 tes Playwright (termasuk alur lengkap HP `390 px`, desktop `1440 px`, batas radius antar, validasi fokus, dan rekonsiliasi `localStorage` item hilang) seluruhnya lulus.
 
+## Fase 6 — SEO, Aksesibilitas, dan Performa
+
+- **SEO & Pratinjau WhatsApp**: menambah `src/lib/seo.ts` (JSON-LD `Restaurant` dengan alamat, koordinat, dan `openingHoursSpecification`), `src/pages/robots.txt.ts` yang merujuk `sitemap-index.xml`, serta `public/og-preview.png` (`1200×630` dari `og-preview.svg`) karena WhatsApp/Open Graph tidak merender `.svg` secara konsisten.
+- **Aksesibilitas**: skip-link `#main-content`, teks aksesibel yang selaras label visual pada tombol keranjang di `Header.astro`, dan urutan heading berurutan (`h1` -> `h2`) di `/menu`.
+- **Optimasi performa**: mengaktifkan `build.inlineStylesheets: 'always'` di `astro.config.mjs`, memuat `ItemOptionModal` & `CartSheet` via `React.lazy` saat dibutuhkan, serta memuat Google Fonts secara non-blocking. Bundel JS awal ~78 KB transfer (`Base` + `OrderWorkspace` + `client`).
+- **Audit Lighthouse (mobile preset, preview lokal `127.0.0.1:4321`)**:
+  - `/`: Performance `93`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0.033`, TBT `0 ms`, LCP `2.6 s` (simulasi Slow 4G; terukur aktual `0.33 s`).
+  - `/menu`: Performance `90`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0.001`, TBT `0 ms`, LCP `3.0 s` (simulasi Slow 4G; terukur aktual `0.36 s`).
+  - _Catatan_: selisih 0,1–0,5 s pada simulasi Slow 4G berasal dari unduhan font Google eksternal (`Fraunces` + `Plus Jakarta Sans`); bila ingin menekan simulasi Slow 4G di bawah 2,5 s, font dapat di-self-host sebagai `.woff2` lokal (usulan pasca-rilis).
+
 ## TODO — Data Pemilik (Masih Placeholder)
 
 - [ ] Nomor WhatsApp toko resmi (`settings.whatsapp`, format `628...`)

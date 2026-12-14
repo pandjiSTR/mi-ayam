@@ -85,6 +85,7 @@ const status = getStoreStatus(settings.openingHours);
 
   <!-- Menu Grid -->
   <section class="mx-auto max-w-screen-xl px-4 py-8 pb-24 sm:px-6 md:py-10">
+    <h2 class="sr-only">Pilihan Menu</h2>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-menu-grid>
       {items.map((item, idx) => (
         <MenuCard item={item} priority={idx < 2} compactMobile={true} />
