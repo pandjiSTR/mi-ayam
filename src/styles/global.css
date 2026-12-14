@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+:root {
+  --background: #f5f0e6;
+  --foreground: #2a1b17;
+  --card: #fffcf5;
+  --card-foreground: #2a1b17;
+  --popover: #fffcf5;
+  --popover-foreground: #2a1b17;
+  --primary: #c8102e;
+  --primary-foreground: #fffbf2;
+  --secondary: #eae2d1;
+  --secondary-foreground: #2a1b17;
+  --muted: #eae2d1;
+  --muted-foreground: #6b5b53;
+  --accent: #eae2d1;
+  --accent-foreground: #2a1b17;
+  --destructive: #5c0a14;
+  --destructive-foreground: #fffbf2;
+  --border: #ddd2bc;
+  --input: #ddd2bc;
+  --ring: #c8102e;
+  --status-open: #166534;
+  --status-open-bg: #dcfce7;
+  --status-warn: #92400e;
+  --status-warn-bg: #fef3c7;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status-open: var(--status-open);
+  --color-status-open-bg: var(--status-open-bg);
+  --color-status-warn: var(--status-warn);
+  --color-status-warn-bg: var(--status-warn-bg);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: 'kern' 1;
+  }
+}
