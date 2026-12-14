@@ -1,0 +1,118 @@
+---
+import { menuData } from '@/lib/menu';
+import { getStoreStatus } from '@/lib/hours';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${base}/`;
+const menuHref = `${base}/menu`;
+const initialStatus = getStoreStatus(menuData.settings.openingHours);
+---
+
+<header class="sticky top-0 z-40 h-16 border-b border-border bg-background/95 backdrop-blur-xs">
+  <div class="mx-auto flex h-full max-w-screen-xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+    <a
+      href={homeHref}
+      class="flex min-h-11 min-w-0 items-center gap-2 text-foreground no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2.5"
+    >
+      <span
+        class="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-display text-sm font-bold text-primary-foreground sm:size-9 sm:text-base"
+        aria-hidden="true"
+      >
+        MW
+      </span>
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="font-display text-sm font-bold tracking-tight sm:text-lg">
+          {menuData.settings.name}
+        </span>
+        <span class="hidden text-xs text-muted-foreground sm:inline">Racikan Khas Wonogiri</span>
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <a
+        href={homeHref}
+        aria-current={currentPath === '/' ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors sm:px-3',
+          currentPath === '/'
+            ? 'bg-secondary text-foreground'
+            : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+        ]}
+      >
+        Beranda
+      </a>
+      <a
+        href={menuHref}
+        aria-current={currentPath.startsWith('/menu') ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors sm:px-3',
+          currentPath.startsWith('/menu')
+            ? 'bg-secondary text-foreground'
+            : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+        ]}
+      >
+        Menu
+      </a>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <span
+        data-store-status-pill
+        class:list={[
+          'hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold md:inline-flex',
+          initialStatus.isOpen
+            ? 'bg-status-open-bg text-status-open'
+            : 'bg-status-warn-bg text-status-warn',
+        ]}
+      >
+        <span
+          data-store-status-dot
+          class:list={[
+            'size-2 rounded-full',
+            initialStatus.isOpen ? 'bg-status-open' : 'bg-status-warn',
+          ]}
+          aria-hidden="true"
+        />
+        <span data-store-status-text>
+          {initialStatus.isOpen ? `Buka s/d ${initialStatus.closesAt} WIB` : 'Sedang Tutup'}
+        </span>
+      </span>
+
+      <button
+        type="button"
+        data-open-cart
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-sm font-semibold text-foreground shadow-xs hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2 sm:px-3"
+        aria-label="Buka keranjang belanja"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="8" cy="21" r="1" />
+          <circle cx="19" cy="21" r="1" />
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+        </svg>
+        <span class="hidden sm:inline">Keranjang</span>
+        <span
+          data-cart-count-badge
+          class="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground tabular-nums"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </div>
+</header>

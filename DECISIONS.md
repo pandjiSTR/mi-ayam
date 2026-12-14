@@ -12,6 +12,18 @@ Catatan keputusan teknis, asumsi, hasil verifikasi, dan daftar placeholder pemil
 - **Palet brand & kontras WCAG AA**: seluruh pasangan warna PRD §5 diverifikasi memenuhi kontras >= 4,5:1 (`#2A1B17` di `#F5F0E6` = 14,59:1; `#FFFBF2` di `#C8102E` = 5,70:1; `#6B5B53` di `#EAE2D1` = 5,02:1; status buka `#166534` di `#DCFCE7` = 6,49:1; status tutup/peringatan `#92400E` di `#FEF3C7` = 6,37:1).
 - **Skill & alat yang dipakai**: `shadcn`, `frontend-design`, `vitest-testing`, `playwright-cli`, dokumentasi resmi Astro (`docs.astro.build`) dan shadcn (`ui.shadcn.com/docs/installation/astro`).
 
+## Fase 2 — Skema Data & Logika Bisnis
+
+- Validasi `src/data/menu.json` dengan Zod v4 saat build (`src/lib/schema.ts`, `src/lib/menu.ts`); harga disimpan sebagai integer rupiah (`src/lib/pricing.ts`).
+- Perhitungan jarak ongkir (`src/lib/delivery.ts`) memakai rumus Haversine × faktor koreksi `1.3` lalu dicocokkan ke tier `upToKm` hingga `maxRadiusKm`.
+- Status buka/tutup (`src/lib/hours.ts`) selalu dihitung pada zona waktu `Asia/Jakarta` (WIB) lewat `Intl.DateTimeFormat`, termasuk shift yang melewati tengah malam.
+
+## Fase 3 & 4 — Sistem Desain, Kerangka, dan Halaman Statis
+
+- **Tipografi & skala fluid**: memakai `Fraunces` (judul/brand) + `Plus Jakarta Sans` (teks UI/angka `tabular-nums`) dengan `clamp()` untuk hero, heading, dan lead text; seluruh warna mengacu token `@theme inline` di `src/styles/global.css`.
+- **Optimasi bundel awal**: `Base.astro` hanya menyisipkan JSON `openingHours` ter-serialisasi agar Zod tidak ikut terbawa ke JS klien (menurunkan jumlah modul JS awal dari 138 menjadi 40 modul).
+- **Verifikasi Playwright awal**: uji 5 lebar layar (`360`, `390`, `768`, `1024`, `1440` px) menemukan overflow `15 px` pada header di `360 px`; diperbaiki dengan ukuran brand/padding adaptif di `Header.astro` dan lebar foto `w-28` di `MenuCard.astro`. Setelah perbaikan, seluruh 6 tes e2e lulus tanpa scroll horizontal.
+
 ## TODO — Data Pemilik (Masih Placeholder)
 
 - [ ] Nomor WhatsApp toko resmi (`settings.whatsapp`, format `628...`)

@@ -1,0 +1,37 @@
+---
+import Base from '@/layouts/Base.astro';
+import { menuData } from '@/lib/menu';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  title={`Halaman Tidak Ditemukan — ${menuData.settings.name}`}
+  description="Halaman yang Anda cari tidak tersedia. Kembali ke daftar menu Mie Ayam Wonogiri."
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-screen-md flex-col items-center justify-center gap-4 px-4 py-16 text-center sm:px-6 sm:py-24">
+    <span class="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-foreground">
+      404
+    </span>
+    <h1 class="text-fluid-h2 font-bold text-foreground">Halaman tidak ditemukan</h1>
+    <p class="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+      Tautan yang Anda buka mungkin sudah berubah. Silakan lihat daftar menu kami atau kembali ke
+      beranda.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <a
+        href={`${base}/menu`}
+        class="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        Lihat Daftar Menu
+      </a>
+      <a
+        href={`${base}/`}
+        class="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        Kembali ke Beranda
+      </a>
+    </div>
+  </section>
+</Base>

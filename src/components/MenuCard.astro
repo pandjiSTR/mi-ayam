@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { MenuItem } from '@/lib/schema';
+import { formatRupiah } from '@/lib/pricing';
+import { getMenuImage } from '@/lib/menu-images';
+
+interface Props {
+  item: MenuItem;
+  priority?: boolean;
+  compactMobile?: boolean;
+}
+
+const { item, priority = false, compactMobile = false } = Astro.props;
+const imageAsset = getMenuImage(item.image);
+const optionCount = item.optionGroups.length;
+---
+
+<article
+  id={item.slug}
+  data-menu-card
+  data-category={item.category}
+  class:list={[
+    'group flex overflow-hidden rounded-xl border border-border bg-card transition-colors',
+    compactMobile ? 'flex-row sm:flex-col' : 'flex-col',
+    !item.available && 'opacity-80',
+  ]}
+>
+  <div
+    class:list={[
+      'relative shrink-0 overflow-hidden bg-muted',
+      compactMobile ? 'aspect-square w-28 sm:aspect-[4/3] sm:w-full' : 'aspect-[4/3] w-full',
+    ]}
+  >
+    {imageAsset ? (
+      <Image
+        src={imageAsset}
+        alt={item.name}
+        widths={[360, 640]}
+        sizes={
+          compactMobile ? '(max-width: 639px) 112px, 400px' : '(max-width: 767px) 100vw, 400px'
+        }
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="h-full w-full object-cover"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
+        Foto belum tersedia
+      </div>
+    )}
+
+    {!item.available && (
+      <span class="absolute top-2.5 left-2.5 rounded-full bg-status-warn-bg px-2.5 py-1 text-xs font-semibold text-status-warn shadow-xs">
+        Habis hari ini
+      </span>
+    )}
+    {item.available && item.featured && (
+      <span class="absolute top-2.5 left-2.5 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground ring-1 ring-border">
+        Favorit
+      </span>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between gap-3 p-4">
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="font-display text-lg leading-snug font-bold text-foreground">{item.name}</h3>
+      </div>
+      <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div class="flex flex-col">
+        <span class="text-base font-bold text-foreground tabular-nums">
+          {formatRupiah(item.price)}
+        </span>
+        {optionCount > 0 && (
+          <span class="text-xs text-muted-foreground">Bisa pilih porsi &amp; topping</span>
+        )}
+      </div>
+
+      <button
+        type="button"
+        data-open-item={item.id}
+        disabled={!item.available}
+        class:list={[
+          'inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          item.available
+            ? 'bg-primary text-primary-foreground hover:opacity-95'
+            : 'cursor-not-allowed bg-secondary text-muted-foreground',
+        ]}
+      >
+        {item.available ? 'Pilih & Tambah' : 'Habis'}
+      </button>
+    </div>
+  </div>
+</article>

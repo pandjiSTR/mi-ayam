@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EAE2D1"/>
+  <ellipse cx="200" cy="238" rx="112" ry="14" fill="#DDD2BC"/>
+  <path d="M90 144C90 202 138 232 200 232C262 232 310 202 310 144H90Z" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3"/>
+  <path d="M104 170C144 182 256 182 296 170" stroke="#C8102E" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="200" cy="144" rx="110" ry="34" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3"/>
+  <ellipse cx="200" cy="144" rx="98" ry="27" fill="#E3C794"/>
+  <!-- Large urat meatball + smaller meatballs -->
+  <circle cx="198" cy="136" r="24" fill="#8C7161" stroke="#2A1B17" stroke-width="3"/>
+  <circle cx="156" cy="144" r="14" fill="#9E8271" stroke="#2A1B17" stroke-width="2.5"/>
+  <circle cx="242" cy="144" r="14" fill="#9E8271" stroke="#2A1B17" stroke-width="2.5"/>
+  <path d="M132 152C158 146 186 164 214 156C240 148 258 162 272 152" stroke="#FFFBF2" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="228" cy="128" r="3" fill="#2E7D32"/>
+  <circle cx="176" cy="154" r="3" fill="#2E7D32"/>
+</svg>

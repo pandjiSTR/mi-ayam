@@ -1,26 +1,113 @@
 ---
 import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { menuData } from '@/lib/menu';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'Mie Ayam Wonogiri',
-  description = 'Pesan Mie Ayam Wonogiri segar langsung lewat WhatsApp.',
+  title = `${menuData.settings.name} — Pesan Cepat Lewat WhatsApp`,
+  description = 'Pesan Mie Ayam Wonogiri segar, pilih porsi & topping favorit, lalu kirim langsung ke WhatsApp warung.',
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = Astro.site ?? new URL('https://mie-ayam-wonogiri.example');
+const canonicalUrl = new URL(canonicalPath, siteOrigin).href;
+const ogImageUrl = new URL(`${base}/og-preview.svg`, siteOrigin).href;
+const sitemapHref = `${base}/sitemap-index.xml`;
+const faviconHref = `${base}/favicon.svg`;
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href={sitemapHref} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
     <title>{title}</title>
+    <slot name="head" />
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-dvh flex-col bg-background text-foreground antialiased">
+    <Header currentPath={Astro.url.pathname} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script
+      id="maw-opening-hours"
+      type="application/json"
+      set:html={JSON.stringify(menuData.settings.openingHours)}
+    />
+    <script>
+      import { $cart, syncCartFromStorage } from '@/lib/cart';
+      import { getStoreStatus } from '@/lib/hours';
+      import type { OpeningHours } from '@/lib/schema';
+
+      // Keep header cart count badge synced even before islands hydrate
+      const updateBadge = () => {
+        const count = $cart.get().reduce((sum, l) => sum + l.quantity, 0);
+        document.querySelectorAll('[data-cart-count-badge]').forEach((el) => {
+          el.textContent = String(count);
+        });
+      };
+
+      syncCartFromStorage();
+      updateBadge();
+      $cart.subscribe(updateBadge);
+
+      // Update all live WIB open/closed pills in browser regardless of static build timestamp
+      const hoursEl = document.getElementById('maw-opening-hours');
+      if (hoursEl?.textContent) {
+        const openingHours = JSON.parse(hoursEl.textContent) as OpeningHours;
+        const status = getStoreStatus(openingHours);
+        document.querySelectorAll('[data-store-status-pill]').forEach((pill) => {
+          const pillDot = pill.querySelector('[data-store-status-dot]');
+          const pillText = pill.querySelector('[data-store-status-text]');
+          pill.classList.toggle('bg-status-open-bg', status.isOpen);
+          pill.classList.toggle('text-status-open', status.isOpen);
+          pill.classList.toggle('bg-status-warn-bg', !status.isOpen);
+          pill.classList.toggle('text-status-warn', !status.isOpen);
+          if (pillDot) {
+            pillDot.classList.toggle('bg-status-open', status.isOpen);
+            pillDot.classList.toggle('bg-status-warn', !status.isOpen);
+          }
+          if (pillText) {
+            pillText.textContent = status.isOpen
+              ? `Buka s/d ${status.closesAt} WIB`
+              : (status.nextOpenLabel ?? 'Sedang Tutup');
+          }
+        });
+      }
+    </script>
   </body>
 </html>

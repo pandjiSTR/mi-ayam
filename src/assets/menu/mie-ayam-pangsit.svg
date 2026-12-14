@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EAE2D1"/>
+  <ellipse cx="200" cy="238" rx="112" ry="14" fill="#DDD2BC"/>
+  <path d="M90 144C90 202 138 232 200 232C262 232 310 202 310 144H90Z" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3"/>
+  <path d="M104 170C144 182 256 182 296 170" stroke="#C8102E" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="200" cy="144" rx="110" ry="34" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3"/>
+  <ellipse cx="200" cy="144" rx="98" ry="27" fill="#E8B974"/>
+  <path d="M122 148C144 132 164 156 188 140C208 124 228 154 252 142" stroke="#F7D57E" stroke-width="8" stroke-linecap="round"/>
+  <!-- Fried wontons (pangsit goreng) -->
+  <path d="M222 114L266 104L258 144L222 114Z" fill="#F2B84B" stroke="#2A1B17" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M244 128L286 122L276 156L244 128Z" fill="#E2A438" stroke="#2A1B17" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="162" y="122" width="24" height="16" rx="5" fill="#7A3E1D" stroke="#2A1B17" stroke-width="2"/>
+  <path d="M120 136C124 120 142 118 150 130C140 142 128 144 120 136Z" fill="#2E7D32" stroke="#2A1B17" stroke-width="2"/>
+</svg>

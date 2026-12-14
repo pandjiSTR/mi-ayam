@@ -1,0 +1,145 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'w-full max-w-sm' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 360 320"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Ilustrasi semangkuk Mie Ayam Wonogiri hangat dengan topping ayam, sawi, dan bakso"
+  class={className}
+>
+  <!-- Table shadow -->
+  <ellipse cx="180" cy="284" rx="118" ry="16" fill="#DDD2BC" />
+
+  <!-- Steam wisps -->
+  <path
+    d="M128 66C122 52 134 40 128 24"
+    stroke="#C8102E"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+  <path
+    d="M180 56C174 40 186 28 180 12"
+    stroke="#C8102E"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.7"
+  />
+  <path
+    d="M232 66C226 52 238 40 232 24"
+    stroke="#C8102E"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+
+  <!-- Chopsticks -->
+  <path d="M236 82L332 42" stroke="#6B5B53" stroke-width="5" stroke-linecap="round" />
+  <path d="M244 98L340 62" stroke="#2A1B17" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Bowl base & body -->
+  <path d="M132 256H228L216 276H144L132 256Z" fill="#EAE2D1" stroke="#2A1B17" stroke-width="3" />
+  <path
+    d="M44 152C44 222 104 260 180 260C256 260 316 222 316 152H44Z"
+    fill="#FFFCF5"
+    stroke="#2A1B17"
+    stroke-width="3"
+  />
+  <!-- Classic rooster/warung red stripe -->
+  <path
+    d="M62 184C98 198 262 198 298 184"
+    stroke="#C8102E"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- Bowl rim & broth -->
+  <ellipse cx="180" cy="152" rx="136" ry="44" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3" />
+  <ellipse cx="180" cy="152" rx="122" ry="35" fill="#E8B974" />
+
+  <!-- Curly noodles -->
+  <path
+    d="M84 154C102 134 128 164 150 144C172 124 192 162 214 142C236 122 256 154 274 144"
+    stroke="#F7D57E"
+    stroke-width="9"
+    stroke-linecap="round"
+  />
+  <path
+    d="M96 168C118 150 140 176 166 158C192 140 218 172 246 156"
+    stroke="#F0C259"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+
+  <!-- Green sawi leaves -->
+  <path
+    d="M78 144C76 124 102 114 118 128C106 144 92 152 78 144Z"
+    fill="#2E7D32"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+  <path
+    d="M98 134C102 116 126 112 136 126C124 138 110 142 98 134Z"
+    fill="#43A047"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+
+  <!-- Diced soy-braised chicken (topping ayam kecap) -->
+  <rect
+    x="144"
+    y="122"
+    width="24"
+    height="18"
+    rx="6"
+    fill="#7A3E1D"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+  <rect
+    x="172"
+    y="114"
+    width="26"
+    height="20"
+    rx="6"
+    fill="#924A22"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+  <rect
+    x="160"
+    y="136"
+    width="22"
+    height="18"
+    rx="6"
+    fill="#6A3316"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+  <rect
+    x="190"
+    y="132"
+    width="22"
+    height="16"
+    rx="5"
+    fill="#8B451F"
+    stroke="#2A1B17"
+    stroke-width="2.5"
+  />
+
+  <!-- Two meatballs (bakso) -->
+  <circle cx="236" cy="138" r="15" fill="#9E8271" stroke="#2A1B17" stroke-width="2.5" />
+  <circle cx="262" cy="148" r="13" fill="#8C7161" stroke="#2A1B17" stroke-width="2.5" />
+
+  <!-- Chili sambal swirl & scallion specks -->
+  <circle cx="132" cy="152" r="8" fill="#C8102E" />
+  <circle cx="198" cy="158" r="3" fill="#2E7D32" />
+  <circle cx="148" cy="162" r="3" fill="#2E7D32" />
+  <circle cx="216" cy="124" r="3" fill="#2E7D32" />
+</svg>

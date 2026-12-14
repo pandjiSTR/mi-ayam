@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EAE2D1"/>
+  <ellipse cx="200" cy="248" rx="68" ry="12" fill="#DDD2BC"/>
+  <!-- Straw -->
+  <path d="M214 58L196 132" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/>
+  <!-- Glass -->
+  <path d="M144 96H256L242 242H158L144 96Z" fill="#FFFCF5" stroke="#2A1B17" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Tea liquid -->
+  <path d="M150 132H250L239 236H161L150 132Z" fill="#B55B24"/>
+  <!-- Ice cubes -->
+  <rect x="166" y="138" width="24" height="24" rx="5" fill="#FFFBF2" opacity="0.72" transform="rotate(-10 166 138)"/>
+  <rect x="204" y="144" width="24" height="24" rx="5" fill="#FFFBF2" opacity="0.72" transform="rotate(12 204 144)"/>
+</svg>

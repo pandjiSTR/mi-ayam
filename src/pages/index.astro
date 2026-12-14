@@ -1,9 +1,380 @@
 ---
 import Base from '@/layouts/Base.astro';
+import BowlIllustration from '@/components/BowlIllustration.astro';
+import MenuCard from '@/components/MenuCard.astro';
+import { menuData } from '@/lib/menu';
+import { getDayLabelId, getStoreStatus } from '@/lib/hours';
+import { formatRupiah } from '@/lib/pricing';
+import type { DayKey } from '@/lib/schema';
+
+const { settings, items } = menuData;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const menuHref = `${base}/menu`;
+const featuredItems = items.filter((item) => item.featured);
+const status = getStoreStatus(settings.openingHours);
+const dayOrder: DayKey[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+const sortedTiers = [...settings.delivery.tiers].sort((a, b) => a.upToKm - b.upToKm);
 ---
 
-<Base>
-  <main class="mx-auto max-w-screen-xl px-4 py-8">
-    <h1 class="text-2xl font-bold text-foreground">Mie Ayam Wonogiri</h1>
-  </main>
+<Base
+  title={`${settings.name} — Pesan Cepat Lewat WhatsApp`}
+  description="Pesan Mie Ayam Wonogiri segar, pilih porsi & topping favorit, hitung ongkir otomatis, lalu kirim pesanan ke WhatsApp warung dalam kurang dari 1 menit."
+>
+  <!-- Hero -->
+  <section class="border-b border-border bg-card/55">
+    <div class="mx-auto grid max-w-screen-xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-12 md:py-14 lg:py-16">
+      <div class="animate-hero-rise flex flex-col items-start gap-5 md:col-span-7">
+        <div
+          data-store-status-pill
+          class:list={[
+            'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:text-sm',
+            status.isOpen
+              ? 'bg-status-open-bg text-status-open'
+              : 'bg-status-warn-bg text-status-warn',
+          ]}
+        >
+          <span
+            data-store-status-dot
+            class:list={[
+              'size-2 rounded-full',
+              status.isOpen ? 'bg-status-open' : 'bg-status-warn',
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span data-store-status-text>
+            {status.isOpen
+              ? `Buka sekarang s/d ${status.closesAt} WIB`
+              : (status.nextOpenLabel ?? 'Sedang Tutup')}
+          </span>
+        </div>
+
+        <h1 class="text-fluid-hero font-bold tracking-tight text-foreground">
+          Semangkuk <span class="text-primary">Mie Ayam Wonogiri</span> hangat, pesan beres di bawah
+          1 menit.
+        </h1>
+
+        <p class="text-fluid-lead max-w-xl text-muted-foreground">
+          {settings.tagline} Pilih porsi dan topping sesuka hati, cek ongkir otomatis, lalu kirim
+          langsung ke WhatsApp warung.
+        </p>
+
+        <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
+          <a
+            href={menuHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-xs transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Pesan Sekarang
+          </a>
+          <a
+            href="#menu-unggulan"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-5 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Lihat Menu Unggulan
+          </a>
+        </div>
+
+        <dl class="grid w-full grid-cols-2 gap-4 border-t border-border pt-5 sm:flex sm:flex-wrap sm:gap-8">
+          <div>
+            <dt class="text-xs font-medium text-muted-foreground">Mulai dari</dt>
+            <dd class="font-display text-lg font-bold text-foreground tabular-nums">
+              {formatRupiah(Math.min(...items.map((i) => i.price)))}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium text-muted-foreground">Jangkauan Antar</dt>
+            <dd class="font-display text-lg font-bold text-foreground">
+              Maks. {settings.delivery.maxRadiusKm} km
+            </dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <dt class="text-xs font-medium text-muted-foreground">Pembayaran</dt>
+            <dd class="font-display text-lg font-bold text-foreground">QRIS, Transfer, COD</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="animate-hero-rise flex justify-center md:col-span-5">
+        <div class="relative w-full max-w-sm rounded-2xl border border-border bg-background p-5 sm:p-6">
+          <BowlIllustration class="mx-auto h-auto w-full max-w-[300px]" />
+          <div class="mt-3 flex items-center justify-between border-t border-border pt-3 text-xs">
+            <span class="font-semibold text-foreground">Mie Telur + Ayam Kecap</span>
+            <span class="rounded-full bg-secondary px-2.5 py-1 font-medium text-foreground">
+              Halal &amp; Segar
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiga Cara Terima Pesanan -->
+  <section class="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="mb-6 flex flex-col gap-1.5">
+      <h2 class="text-fluid-h2 font-bold text-foreground">Tiga Cara Terima Pesanan</h2>
+      <p class="text-sm text-muted-foreground sm:text-base">
+        Sesuaikan dengan kebutuhanmu — bisa diantar ke rumah, ambil cepat, atau langsung makan di
+        warung.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      {settings.fulfillment.delivery && (
+        <div class="flex flex-col gap-2 rounded-xl border border-border bg-card p-5">
+          <span
+            class="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"
+            aria-hidden="true"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="15" cy="5" r="1" />
+              <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+            </svg>
+          </span>
+          <h3 class="font-display text-lg font-bold text-foreground">Antar ke Alamat</h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Hitung ongkir otomatis dari titik lokasi hingga {settings.delivery.maxRadiusKm} km. Bisa
+            QRIS, transfer, atau COD.
+          </p>
+        </div>
+      )}
+
+      {settings.fulfillment.pickup && (
+        <div class="flex flex-col gap-2 rounded-xl border border-border bg-card p-5">
+          <span
+            class="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"
+            aria-hidden="true"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </span>
+          <h3 class="font-display text-lg font-bold text-foreground">Ambil di Tempat</h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Pesan duluan, tentukan jam ambil, lalu tinggal ambil tanpa antre lama di warung.
+          </p>
+        </div>
+      )}
+
+      {settings.fulfillment.dineIn && (
+        <div class="flex flex-col gap-2 rounded-xl border border-border bg-card p-5">
+          <span
+            class="inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-primary"
+            aria-hidden="true"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+              <path d="M7 2v20" />
+              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+            </svg>
+          </span>
+          <h3 class="font-display text-lg font-bold text-foreground">Makan di Tempat</h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Sudah duduk di warung? Tulis nomor meja dan pesananmu langsung dikirim ke dapur.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Menu Unggulan -->
+  <section id="menu-unggulan" class="border-y border-border bg-card/45">
+    <div class="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <h2 class="text-fluid-h2 font-bold text-foreground">Menu Unggulan</h2>
+          <p class="text-sm text-muted-foreground sm:text-base">
+            Paling sering dipesan pelanggan setiap hari.
+          </p>
+        </div>
+        <a
+          href={menuHref}
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          Lihat Semua Menu
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredItems.map((item, idx) => (
+          <MenuCard item={item} priority={idx === 0} compactMobile={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara Pesan -->
+  <section class="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="mb-6 flex flex-col gap-1.5">
+      <h2 class="text-fluid-h2 font-bold text-foreground">Cara Pesan</h2>
+      <p class="text-sm text-muted-foreground sm:text-base">
+        Tanpa perlu daftar akun — cukup tiga langkah singkat.
+      </p>
+    </div>
+
+    <ol class="grid gap-4 md:grid-cols-3">
+      <li class="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">
+          1
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 class="font-display text-base font-bold text-foreground">Pilih Menu &amp; Opsi</h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Tentukan porsi biasa atau jumbo, tambah topping, atur level pedas, dan tulis catatan.
+          </p>
+        </div>
+      </li>
+      <li class="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">
+          2
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 class="font-display text-base font-bold text-foreground">
+            Isi Cara Terima &amp; Pembayaran
+          </h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Pilih antar (ongkir terhitung otomatis), ambil di tempat, atau makan di meja warung.
+          </p>
+        </div>
+      </li>
+      <li class="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
+        <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-base font-bold text-primary-foreground">
+          3
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 class="font-display text-base font-bold text-foreground">Kirim ke WhatsApp</h3>
+          <p class="text-sm leading-relaxed text-muted-foreground">
+            Ringkasan pesanan rapi langsung terbuka di WhatsApp warung. Tinggal tekan kirim!
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Lokasi, Ongkir & Jam Buka -->
+  <section class="border-t border-border bg-card/55">
+    <div class="mx-auto grid max-w-screen-xl gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12">
+      <div class="flex flex-col gap-5 lg:col-span-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 class="text-fluid-h2 font-bold text-foreground">Lokasi &amp; Tarif Antar</h2>
+          <p class="text-sm text-muted-foreground sm:text-base">{settings.address}</p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-card p-5">
+          <h3 class="mb-3 font-display text-base font-bold text-foreground">
+            Tarif Ongkir Otomatis (Maks. {settings.delivery.maxRadiusKm} km)
+          </h3>
+          <ul class="divide-y divide-border text-sm">
+            {sortedTiers.map((tier, idx) => {
+              const prevKm = idx === 0 ? 0 : sortedTiers[idx - 1].upToKm;
+              return (
+                <li class="flex items-center justify-between py-2.5">
+                  <span class="text-muted-foreground">
+                    Jarak {prevKm === 0 ? `0 – ${tier.upToKm}` : `${prevKm} – ${tier.upToKm}`} km
+                  </span>
+                  <span class="font-semibold text-foreground tabular-nums">
+                    {formatRupiah(tier.price)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p class="mt-3 text-xs text-muted-foreground">
+            Jarak dihitung dari titik lokasi pembeli dengan penyesuaian rute jalan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={settings.location.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Buka di Google Maps
+          </a>
+          <a
+            href={menuHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Mulai Pesan
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-xl border border-border bg-card p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg font-bold text-foreground">Jam Buka (WIB)</h2>
+            <span class="text-xs font-medium text-muted-foreground">Zona waktu Asia/Jakarta</span>
+          </div>
+          <dl class="divide-y divide-border text-sm">
+            {dayOrder.map((key) => {
+              const sch = settings.openingHours.days[key];
+              const isToday = key === status.todayKey;
+              return (
+                <div
+                  class:list={[
+                    'flex items-center justify-between py-2.5',
+                    isToday && 'font-semibold text-foreground',
+                  ]}
+                >
+                  <dt class="flex items-center gap-2">
+                    <span>{getDayLabelId(key)}</span>
+                    {isToday && (
+                      <span class="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-foreground">
+                        Hari ini
+                      </span>
+                    )}
+                  </dt>
+                  <dd class="tabular-nums">
+                    {sch.closed ? (
+                      <span class="text-status-warn">Tutup</span>
+                    ) : (
+                      <span>
+                        {sch.open} – {sch.close} WIB
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

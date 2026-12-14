@@ -1,0 +1,142 @@
+---
+import Base from '@/layouts/Base.astro';
+import MenuCard from '@/components/MenuCard.astro';
+import { menuData } from '@/lib/menu';
+import { getStoreStatus } from '@/lib/hours';
+
+const { settings, categories, items } = menuData;
+const sortedCategories = [...categories].sort((a, b) => a.order - b.order);
+const status = getStoreStatus(settings.openingHours);
+---
+
+<Base
+  title={`Daftar Menu — ${settings.name}`}
+  description="Pilih menu Mie Ayam Wonogiri, Bakso Urat, dan minuman segar. Atur porsi, topping, dan level pedas lalu pesan lewat WhatsApp."
+>
+  <section class="border-b border-border bg-card/55">
+    <div class="mx-auto flex max-w-screen-xl flex-col gap-3 px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-fluid-hero font-bold text-foreground">Daftar Menu</h1>
+        <span
+          data-store-status-pill
+          class:list={[
+            'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:text-sm',
+            status.isOpen
+              ? 'bg-status-open-bg text-status-open'
+              : 'bg-status-warn-bg text-status-warn',
+          ]}
+        >
+          <span
+            data-store-status-dot
+            class:list={[
+              'size-2 rounded-full',
+              status.isOpen ? 'bg-status-open' : 'bg-status-warn',
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span data-store-status-text>
+            {status.isOpen
+              ? `Buka s/d ${status.closesAt} WIB`
+              : (status.nextOpenLabel ?? 'Sedang Tutup')}
+          </span>
+        </span>
+      </div>
+      <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">
+        Pilih menu di bawah untuk mengatur porsi, topping, level pedas, dan catatan khusus.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sticky Category Tabs (horizontal scroll on mobile) -->
+  <div
+    class="sticky top-16 z-30 border-b border-border bg-background/95 backdrop-blur-xs"
+    role="region"
+    aria-label="Filter kategori menu"
+  >
+    <div class="mx-auto max-w-screen-xl px-4 sm:px-6">
+      <div
+        class="no-scrollbar flex items-center gap-2 overflow-x-auto py-3"
+        data-category-filter-bar
+      >
+        <button
+          type="button"
+          data-category-btn="all"
+          aria-pressed="true"
+          class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          Semua ({items.length})
+        </button>
+        {sortedCategories.map((cat) => {
+          const count = items.filter((i) => i.category === cat.id).length;
+          return (
+            <button
+              type="button"
+              data-category-btn={cat.id}
+              aria-pressed="false"
+              class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {cat.name} ({count})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <section class="mx-auto max-w-screen-xl px-4 py-8 pb-24 sm:px-6 md:py-10">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-menu-grid>
+      {items.map((item, idx) => (
+        <MenuCard item={item} priority={idx < 2} compactMobile={true} />
+      ))}
+    </div>
+
+    <p
+      data-empty-category-msg
+      hidden
+      class="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground"
+    >
+      Belum ada menu di kategori ini.
+    </p>
+  </section>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-btn]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-menu-card]'));
+    const emptyMsg = document.querySelector<HTMLElement>('[data-empty-category-msg]');
+
+    const ACTIVE_CLS = ['bg-primary', 'text-primary-foreground', 'font-semibold'];
+    const IDLE_CLS = [
+      'border',
+      'border-border',
+      'bg-card',
+      'text-foreground',
+      'font-medium',
+      'hover:bg-secondary',
+    ];
+
+    const applyFilter = (category: string) => {
+      let visibleCount = 0;
+      for (const card of cards) {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount += 1;
+      }
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+      for (const btn of buttons) {
+        const isActive = btn.dataset.categoryBtn === category;
+        btn.setAttribute('aria-pressed', String(isActive));
+        for (const c of ACTIVE_CLS) btn.classList.toggle(c, isActive);
+        for (const c of IDLE_CLS) btn.classList.toggle(c, !isActive);
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.categoryBtn ?? 'all');
+      });
+    }
+  </script>
+</Base>

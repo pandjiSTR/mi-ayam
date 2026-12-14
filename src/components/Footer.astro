@@ -1,0 +1,75 @@
+---
+import { menuData } from '@/lib/menu';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+const { settings } = menuData;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const directWaUrl = buildWhatsAppUrl(
+  settings.whatsapp,
+  `Halo ${settings.name}, saya ingin bertanya tentang menu dan pemesanan.`,
+);
+---
+
+<footer class="border-t border-border bg-card pb-24 md:pb-10">
+  <div class="mx-auto grid max-w-screen-xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    <div class="flex flex-col gap-2">
+      <h2 class="font-display text-lg font-bold text-foreground">{settings.name}</h2>
+      <p class="text-sm leading-relaxed text-muted-foreground">{settings.tagline}</p>
+      <p class="text-sm text-muted-foreground">{settings.address}</p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <h3 class="font-display text-base font-semibold text-foreground">Halaman</h3>
+      <ul class="flex flex-col gap-1 text-sm">
+        <li>
+          <a
+            href={`${base}/`}
+            class="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Beranda
+          </a>
+        </li>
+        <li>
+          <a
+            href={`${base}/menu`}
+            class="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Daftar Menu Lengkap
+          </a>
+        </li>
+        <li>
+          <a
+            href={settings.location.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            Petunjuk Arah Google Maps
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex flex-col items-start gap-3">
+      <h3 class="font-display text-base font-semibold text-foreground">Butuh Bantuan Cepat?</h3>
+      <p class="text-sm text-muted-foreground">
+        Chat langsung ke WhatsApp warung untuk pesanan rombongan atau pertanyaan ketersediaan.
+      </p>
+      <a
+        href={directWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        Chat WhatsApp Warung
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-border">
+    <div class="mx-auto flex max-w-screen-xl flex-col gap-1 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <span>&copy; 2026 {settings.name}. Semua harga dalam Rupiah.</span>
+      <span>Zona waktu operasional: WIB (Asia/Jakarta)</span>
+    </div>
+  </div>
+</footer>
