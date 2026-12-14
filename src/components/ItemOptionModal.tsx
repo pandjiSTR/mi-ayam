@@ -214,7 +214,7 @@ export function ItemOptionModal({ item, open, onOpenChange, settings }: ItemOpti
             disabled={quantity <= 1}
             aria-label="Kurangi jumlah"
           >
-            <MinusIcon className="size-4" />
+            <MinusIcon className="size-4" aria-hidden="true" />
           </Button>
           <span
             className="min-w-8 text-center text-base font-bold text-foreground tabular-nums"
@@ -230,7 +230,7 @@ export function ItemOptionModal({ item, open, onOpenChange, settings }: ItemOpti
             onClick={() => setQuantity((q) => Math.min(50, q + 1))}
             aria-label="Tambah jumlah"
           >
-            <PlusIcon className="size-4" />
+            <PlusIcon className="size-4" aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -280,7 +280,7 @@ export function ItemOptionModal({ item, open, onOpenChange, settings }: ItemOpti
               onClick={() => onOpenChange(false)}
               aria-label="Tutup pilihan menu"
             >
-              <XIcon className="size-5" />
+              <XIcon className="size-5" aria-hidden="true" />
             </Button>
           </DialogHeader>
 

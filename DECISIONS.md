@@ -10,7 +10,7 @@ Catatan keputusan teknis, asumsi, hasil verifikasi, dan daftar placeholder pemil
 - **shadcn/ui (`radix-nova`)**: diinisialisasi untuk Astro + Tailwind v4 memakai primitive `radix-ui@1.8.1` dan `vaul@1.1.2` + `sonner@2.0.8`. Komponen hasil CLI disesuaikan agar mengimpor `@/lib/utils` (menghapus paket `cn`) dan `sonner.tsx` di-hardcode `theme="light"` (menghapus `next-themes`, sesuai aturan tema terang saja).
 - **ESLint 10 + Astro**: memakai `eslint-plugin-jsx-a11y-x@0.2.0` (fork kompatibel ESLint 10 yang didukung `peerOptional` `eslint-plugin-astro@3.2.3`) karena `eslint-plugin-jsx-a11y@6.10.2` hanya mendukung ESLint <= 9.
 - **Palet brand & kontras WCAG AA**: seluruh pasangan warna PRD §5 diverifikasi memenuhi kontras >= 4,5:1 (`#2A1B17` di `#F5F0E6` = 14,59:1; `#FFFBF2` di `#C8102E` = 5,70:1; `#6B5B53` di `#EAE2D1` = 5,02:1; status buka `#166534` di `#DCFCE7` = 6,49:1; status tutup/peringatan `#92400E` di `#FEF3C7` = 6,37:1).
-- **Skill & alat yang dipakai**: `shadcn`, `frontend-design`, `vitest-testing`, `playwright-cli`, dokumentasi resmi Astro (`docs.astro.build`) dan shadcn (`ui.shadcn.com/docs/installation/astro`).
+- **Skill & alat yang dipakai**: `shadcn`, `frontend-design`, `vitest-testing`, `playwright-cli`, `web-design-guidelines`, `performance-optimization`, `ui-ux-pro-max`, `tailwind-css-patterns`, `vercel-composition-patterns`, dokumentasi resmi Astro (`docs.astro.build`) dan shadcn (`ui.shadcn.com/docs/installation/astro`).
 
 ## Fase 2 — Skema Data & Logika Bisnis
 
@@ -36,16 +36,17 @@ Catatan keputusan teknis, asumsi, hasil verifikasi, dan daftar placeholder pemil
 - **SEO & Pratinjau WhatsApp**: menambah `src/lib/seo.ts` (JSON-LD `Restaurant` dengan alamat, koordinat, dan `openingHoursSpecification`), `src/pages/robots.txt.ts` yang merujuk `sitemap-index.xml`, serta `public/og-preview.png` (`1200×630` dari `og-preview.svg`) karena WhatsApp/Open Graph tidak merender `.svg` secara konsisten.
 - **Aksesibilitas**: skip-link `#main-content`, teks aksesibel yang selaras label visual pada tombol keranjang di `Header.astro`, dan urutan heading berurutan (`h1` -> `h2`) di `/menu`.
 - **Optimasi performa**: mengaktifkan `build.inlineStylesheets: 'always'` di `astro.config.mjs`, memuat `ItemOptionModal` & `CartSheet` via `React.lazy` saat dibutuhkan, serta memuat Google Fonts secara non-blocking. Bundel JS awal ~78 KB transfer (`Base` + `OrderWorkspace` + `client`).
-- **Audit Lighthouse (mobile preset, preview lokal `127.0.0.1:4321`)**:
-  - `/`: Performance `93`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0.033`, TBT `0 ms`, LCP `2.6 s` (simulasi Slow 4G; terukur aktual `0.33 s`).
-  - `/menu`: Performance `90`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0.001`, TBT `0 ms`, LCP `3.0 s` (simulasi Slow 4G; terukur aktual `0.36 s`).
-  - _Catatan_: selisih 0,1–0,5 s pada simulasi Slow 4G berasal dari unduhan font Google eksternal (`Fraunces` + `Plus Jakarta Sans`); bila ingin menekan simulasi Slow 4G di bawah 2,5 s, font dapat di-self-host sebagai `.woff2` lokal (usulan pasca-rilis).
+- **Audit Lighthouse (mobile preset, preview lokal)**:
+  - Awal (Google Fonts eksternal): `/` Perf `93`, LCP `2.6 s`, CLS `0.033`; `/menu` Perf `90`, LCP `3.0 s`, CLS `0.001`.
+  - Setelah audit lanjutan (`web-design-guidelines`, `performance-optimization`, `ui-ux-pro-max` — self-hosting `src/assets/fonts/*.woff2` + preload, `theme-color`, `aria-hidden` ikon dekoratif, `aria-current` subpath-safe, `focus-visible` lengkap, `aria-live="polite"` ongkir/lokasi):
+    - `/`: Performance `100`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0`, TBT `10 ms`, LCP `0.8 s`.
+    - `/menu`: Performance `100`, Accessibility `100`, SEO `100`, Best Practices `100`, CLS `0`, TBT `80 ms`, LCP `1.0 s`.
 
 ## Fase 7 — Deploy dan Dokumentasi
 
 - **Vercel & GitHub Pages**: menambahkan `vercel.json` (header cache `/_astro/` dan keamanan dasar), `.env.example` (`PUBLIC_SITE_URL`, `PUBLIC_BASE_PATH`), serta `.github/workflows/deploy-pages.yml` untuk publikasi otomatis ke GitHub Pages pada subpath `/<repo>`.
 - **Dokumentasi pemilik (`README.md`)**: memuat panduan pengeditan non-kode untuk `src/data/menu.json`, gambar di `src/assets/menu/` & `public/images/`, langkah deploy Vercel & GitHub Pages, dan daftar `TODO` placeholder.
-- **Usulan di luar PRD (tidak dikerjakan)**: self-hosting `.woff2` lokal untuk `Fraunces` + `Plus Jakarta Sans` agar tidak bergantung jaringan eksternal saat simulasi Slow 4G, dan tautan deep-link item otomatis membuka modal saat mengunjungi `/menu#<slug>`.
+- **Usulan di luar PRD (tidak dikerjakan)**: tautan deep-link item otomatis membuka modal saat mengunjungi `/menu#<slug>`.
 
 ## TODO — Data Pemilik (Masih Placeholder)
 

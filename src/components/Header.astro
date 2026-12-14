@@ -10,6 +10,9 @@ const { currentPath = '/' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const homeHref = `${base}/`;
 const menuHref = `${base}/menu`;
+const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+const isHome = normalizedPath === (base || '/');
+const isMenu = normalizedPath === menuHref || normalizedPath.startsWith(`${menuHref}/`);
 const initialStatus = getStoreStatus(menuData.settings.openingHours);
 ---
 
@@ -36,10 +39,10 @@ const initialStatus = getStoreStatus(menuData.settings.openingHours);
     <nav aria-label="Navigasi utama" class="flex shrink-0 items-center gap-1 sm:gap-2">
       <a
         href={homeHref}
-        aria-current={currentPath === '/' ? 'page' : undefined}
+        aria-current={isHome ? 'page' : undefined}
         class:list={[
-          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors sm:px-3',
-          currentPath === '/'
+          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3',
+          isHome
             ? 'bg-secondary text-foreground'
             : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
         ]}
@@ -48,10 +51,10 @@ const initialStatus = getStoreStatus(menuData.settings.openingHours);
       </a>
       <a
         href={menuHref}
-        aria-current={currentPath.startsWith('/menu') ? 'page' : undefined}
+        aria-current={isMenu ? 'page' : undefined}
         class:list={[
-          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors sm:px-3',
-          currentPath.startsWith('/menu')
+          'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3',
+          isMenu
             ? 'bg-secondary text-foreground'
             : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
         ]}

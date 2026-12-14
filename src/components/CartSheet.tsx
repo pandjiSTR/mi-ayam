@@ -382,14 +382,14 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
             onClick={() => onOpenChange(false)}
             aria-label="Tutup keranjang"
           >
-            <XIcon className="size-5" />
+            <XIcon className="size-5" aria-hidden="true" />
           </Button>
         </SheetHeader>
 
         {reconciled.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-12 text-center">
             <span className="inline-flex size-14 items-center justify-center rounded-full bg-secondary text-primary">
-              <ShoppingBagIcon className="size-7" />
+              <ShoppingBagIcon className="size-7" aria-hidden="true" />
             </span>
             <div className="flex flex-col gap-1">
               <p className="font-display text-lg font-bold text-foreground">
@@ -423,7 +423,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                 className="mb-4 flex flex-col gap-3 rounded-xl border border-status-open/30 bg-status-open-bg p-4 text-status-open"
               >
                 <div className="flex items-start gap-2.5">
-                  <CheckIcon className="mt-0.5 size-5 shrink-0" />
+                  <CheckIcon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
                   <div className="flex flex-col gap-1 text-sm">
                     <span className="font-bold">
                       Pesanan {pendingConfirm.orderNumber} siap dikirim!
@@ -501,7 +501,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                         )}
                         {statusText && (
                           <Badge className="mt-1 w-fit bg-status-warn-bg text-status-warn">
-                            <AlertTriangleIcon className="mr-1 size-3.5" />
+                            <AlertTriangleIcon className="mr-1 size-3.5" aria-hidden="true" />
                             {statusText}
                           </Badge>
                         )}
@@ -515,7 +515,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                         onClick={() => removeCartItem(entry.line.key)}
                         aria-label={`Hapus ${entry.item?.name ?? entry.line.itemId}`}
                       >
-                        <Trash2Icon className="size-4" />
+                        <Trash2Icon className="size-4" aria-hidden="true" />
                       </Button>
                     </div>
 
@@ -528,9 +528,9 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                           className="size-11"
                           disabled={isInvalid}
                           onClick={() => updateCartQty(entry.line.key, entry.line.quantity - 1)}
-                          aria-label="Kurangi jumlah item"
+                          aria-label={`Kurangi jumlah ${entry.item?.name ?? 'item'}`}
                         >
-                          <MinusIcon className="size-4" />
+                          <MinusIcon className="size-4" aria-hidden="true" />
                         </Button>
                         <span className="min-w-7 text-center text-sm font-bold tabular-nums">
                           {entry.line.quantity}
@@ -542,9 +542,9 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                           className="size-11"
                           disabled={isInvalid}
                           onClick={() => updateCartQty(entry.line.key, entry.line.quantity + 1)}
-                          aria-label="Tambah jumlah item"
+                          aria-label={`Tambah jumlah ${entry.item?.name ?? 'item'}`}
                         >
-                          <PlusIcon className="size-4" />
+                          <PlusIcon className="size-4" aria-hidden="true" />
                         </Button>
                       </div>
                       <span className="text-sm font-bold text-foreground tabular-nums">
@@ -624,6 +624,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
+                    spellCheck={false}
                     value={whatsapp}
                     onChange={(e) => {
                       setWhatsapp(e.target.value);
@@ -681,8 +682,8 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                         onClick={handleUseCurrentLocation}
                         disabled={locating}
                       >
-                        <LocateFixedIcon className="size-4" />
-                        {locating ? 'Mencari lokasi...' : 'Gunakan lokasi saya'}
+                        <LocateFixedIcon className="size-4" aria-hidden="true" />
+                        {locating ? 'Mencari lokasi…' : 'Gunakan lokasi saya'}
                       </Button>
                     </div>
 
@@ -690,6 +691,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                       ref={mapsRef}
                       id="checkout-maps"
                       type="text"
+                      spellCheck={false}
                       value={mapsInput}
                       onChange={(e) => handleMapsInputChange(e.target.value)}
                       placeholder="Tempel tautan Google Maps atau lat, lng"
@@ -698,11 +700,16 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                     />
 
                     {locationHint && (
-                      <p className="text-xs text-muted-foreground">{locationHint}</p>
+                      <p aria-live="polite" className="text-xs text-muted-foreground">
+                        {locationHint}
+                      </p>
                     )}
 
                     {deliveryQuote?.available && (
-                      <div className="rounded-lg bg-status-open-bg px-3 py-2 text-xs font-semibold text-status-open">
+                      <div
+                        aria-live="polite"
+                        className="rounded-lg bg-status-open-bg px-3 py-2 text-xs font-semibold text-status-open"
+                      >
                         Perkiraan jarak {deliveryQuote.distanceKm} km &bull; Ongkir{' '}
                         {formatRupiah(deliveryQuote.price)}
                       </div>
@@ -866,7 +873,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                           className="min-h-11 gap-1.5 text-xs"
                           onClick={() => handleCopyBank(b.accountNumber, b.bank)}
                         >
-                          <CopyIcon className="size-3.5" />
+                          <CopyIcon className="size-3.5" aria-hidden="true" />
                           Salin
                         </Button>
                       </div>
@@ -908,7 +915,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                   disabled={orderingBlocked || invalidLines.length > 0}
                   className="min-h-11 w-full gap-2 text-base font-semibold"
                 >
-                  <MessageCircleIcon className="size-5" />
+                  <MessageCircleIcon className="size-5" aria-hidden="true" />
                   Pesan lewat WhatsApp
                 </Button>
                 <Button
@@ -918,7 +925,7 @@ export function CartSheet({ open, onOpenChange, items, settings, basePath }: Car
                   onClick={handleCopyOrder}
                   className="min-h-11 w-full gap-2 text-sm font-semibold"
                 >
-                  <CopyIcon className="size-4" />
+                  <CopyIcon className="size-4" aria-hidden="true" />
                   Salin pesanan
                 </Button>
               </div>

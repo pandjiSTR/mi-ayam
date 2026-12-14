@@ -1,6 +1,22 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../assets/fonts/fraunces-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
 :root {
   --background: #f5f0e6;
   --foreground: #2a1b17;
@@ -71,6 +87,10 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    touch-action: manipulation;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
   }
   body {
     min-height: 100dvh;
@@ -84,6 +104,7 @@
   h3 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 }
 
